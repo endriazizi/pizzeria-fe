@@ -1,0 +1,7 @@
+{
+  "name": "restaurant-bookings",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
