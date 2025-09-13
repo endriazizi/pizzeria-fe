@@ -1,0 +1,41 @@
+// /* FORM CARD COMPATTO */
+// .form-compact {
+//   display: flex;
+//   flex-direction: column;
+//   gap: 8px;
+// }
+
+// /* Riga compatta Data | Ora | Persone in due righe su mobile */
+// .row-compact {
+//   display: grid;
+//   grid-template-columns: 1fr 1fr;
+//   gap: 6px;
+
+//   ion-item {
+//     width: 100%;
+//   }
+// }
+
+// /* Su schermi stretti (iPhone SE) tutto in colonna */
+// @media (max-width: 375px) {
+//   .row-compact {
+//     grid-template-columns: 1fr; /* ogni campo su una riga */
+//   }
+// }
+
+
+
+.datetime-responsive {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Desktop/tablet: due colonne affiancate */
+  gap: 10px;
+
+  ion-item {
+    width: 100%;
+  }
+
+  /* Mobile stretto (iPhone SE) */
+  @media (max-width: 375px) {
+    grid-template-columns: 1fr; /* ogni campo su riga separata */
+  }
+}

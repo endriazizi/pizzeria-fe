@@ -1,0 +1,120 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Lista Prenotazioni</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <!-- 🔎 FILTRO DATE -->
+  <div class="date-selector">
+    <!-- Giorni precedenti -->
+    <div class="btn-group">
+      <ion-button
+        *ngFor="let d of getPreviousDays(3)"
+        fill="outline"
+        size="small"
+        (click)="changeDate(d)"
+        [color]="isSameDate(d, selectedDate) ? 'primary' : 'medium'"
+      >
+        {{ d | date: 'dd/MM' }}
+      </ion-button>
+    </div>
+
+    <!-- Oggi -->
+    <ion-chip
+      (click)="changeDate(today)"
+      [outline]="!isSameDate(today, selectedDate)"
+      color="primary"
+      class="today-chip"
+    >
+      <ion-icon name="calendar-outline"></ion-icon>
+      <ion-label>Oggi</ion-label>
+    </ion-chip>
+
+    <!-- Giorni successivi -->
+    <div class="btn-group">
+      <ion-button
+        *ngFor="let d of getNextDays(3)"
+        fill="outline"
+        size="small"
+        (click)="changeDate(d)"
+        [color]="isSameDate(d, selectedDate) ? 'primary' : 'medium'"
+      >
+        {{ d | date: 'dd/MM' }}
+      </ion-button>
+    </div>
+  </div>
+
+  <!-- 🆕 NUOVA PRENOTAZIONE -->
+  <form (ngSubmit)="addBooking()" class="new-booking-form">
+    <div class="new-booking-row">
+      <!-- Persone -->
+      <ion-item class="compact-item">
+        <ion-label position="stacked">Persone</ion-label>
+        <ion-input
+          type="number"
+          min="1"
+          [(ngModel)]="newBooking.people"
+          name="people"
+        ></ion-input>
+      </ion-item>
+
+      <!-- Data (pulsante compatto) -->
+      <ion-item button class="compact-item" (click)="toggleDatePicker()">
+        <ion-label position="stacked">Data</ion-label>
+        <ion-text
+          >{{ newBooking.date ? (newBooking.date | date:'dd/MM/yyyy') : 'Oggi'
+          }}</ion-text
+        >
+      </ion-item>
+
+      <!-- Ora -->
+      <!-- Ora -->
+      <ion-item class="compact-item">
+        <ion-label position="stacked">Ora</ion-label>
+        <ion-select
+          [(ngModel)]="newBooking.time"
+          name="time"
+          interface="popover"
+        >
+          <ion-select-option *ngFor="let t of timeOptions" [value]="t">
+            {{ t }}
+          </ion-select-option>
+        </ion-select>
+      </ion-item>
+    </div>
+
+    <!-- Date picker -->
+    <ion-datetime
+      *ngIf="showDatePicker"
+      presentation="date"
+      [(ngModel)]="newBooking.date"
+      name="date"
+      (ionChange)="toggleDatePicker(false)"
+    ></ion-datetime>
+
+    <!-- Salva -->
+    <ion-button expand="block" type="submit" color="primary" class="save-btn">
+      <ion-icon name="save-outline" slot="start"></ion-icon>
+      Salva Prenotazione
+    </ion-button>
+  </form>
+
+  <!-- 📋 LISTA PRENOTAZIONI -->
+  <ion-list *ngIf="filteredBookings.length > 0; else noBookings">
+    <ion-item *ngFor="let booking of filteredBookings">
+      <ion-label>
+        <h2>{{ booking.customer_name }}</h2>
+        <p>Persone: {{ booking.people }} - Ore: {{ booking.time }}</p>
+        <p>{{ booking.date | date: 'dd/MM/yyyy' }}</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+  <ng-template #noBookings>
+    <div class="no-bookings">
+      <ion-icon name="calendar-clear-outline" size="large"></ion-icon>
+      <p>Nessuna prenotazione per questa data</p>
+    </div>
+  </ng-template>
+</ion-content>

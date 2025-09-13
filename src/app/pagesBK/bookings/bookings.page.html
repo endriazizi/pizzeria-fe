@@ -1,0 +1,33 @@
+<ion-card>
+  <ion-card-header>
+    <ion-card-title>Seleziona Data e Ora</ion-card-title>
+  </ion-card-header>
+  <ion-card-content>
+    <div class="datetime-responsive">
+
+      <!-- Campo Data -->
+      <ion-item>
+        <ion-label>Data</ion-label>
+        <ion-datetime
+          [(ngModel)]="newBooking.date"
+          display-format="DD/MM"
+          picker-format="DD/MM/YYYY"
+          presentation="date">
+        </ion-datetime>
+      </ion-item>
+
+      <!-- Campo Ora -->
+      <ion-item>
+        <ion-label>Ora</ion-label>
+        <ion-datetime
+          [(ngModel)]="newBooking.time"
+          display-format="HH:mm"
+          picker-format="HH:mm"
+          presentation="time">
+        </ion-datetime>
+      </ion-item>
+
+    </div>
+  </ion-card-content>
+</ion-card>
+
