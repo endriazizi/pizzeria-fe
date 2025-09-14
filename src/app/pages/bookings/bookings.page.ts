@@ -7,6 +7,7 @@ import { IonicModule } from '@ionic/angular';
 
 @Component({
   selector: 'app-bookings',
+  standalone: true,
   imports: [
     CommonModule,
     FormsModule, // <-- qui
@@ -16,6 +17,11 @@ import { IonicModule } from '@ionic/angular';
   styleUrls: ['./bookings.page.scss'],
 })
 export class BookingsPage implements OnInit {
+
+
+onClickTest() { console.log('✅ Click funzionante'); }
+
+
   today: Date = new Date();
   selectedDate: Date = new Date();
   showDatePicker = false;

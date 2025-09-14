@@ -1,0 +1,20 @@
+<ion-tabs>
+  <ion-router-outlet></ion-router-outlet>
+
+  <ion-tab-bar slot="bottom" class="app-tab-bar">
+    <ion-tab-button tab="bookings" [routerLink]="['/tabs/bookings']">
+      <ion-icon name="calendar-outline"></ion-icon>
+      <ion-label>Prenotazioni</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="new" [routerLink]="['/tabs/new']">
+      <ion-icon name="add-circle-outline"></ion-icon>
+      <ion-label>Nuova</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="settings" [routerLink]="['/tabs/settings']">
+      <ion-icon name="settings-outline"></ion-icon>
+      <ion-label>Impostazioni</ion-label>
+    </ion-tab-button>
+  </ion-tab-bar>
+</ion-tabs>

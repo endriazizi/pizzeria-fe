@@ -1,0 +1,65 @@
+// /* =========================
+//    Nuova Prenotazione Page
+//    ========================= */
+
+// /* Righe compatte dei campi */
+// ion-row {
+//   margin-bottom: 1rem;
+// }
+
+// /* Colonna input compatta */
+// ion-col ion-item {
+//   --padding-start: 0.5rem;
+//   --padding-end: 0.5rem;
+// }
+
+// /* Input e select con font leggibile */
+// ion-item ion-input,
+// ion-item ion-select {
+//   font-size: 0.95rem;
+// }
+
+// /* Label floating più compatta */
+// ion-item ion-label {
+//   font-size: 0.85rem;
+// }
+
+// /* Bottone salva */
+// ion-button {
+//   margin-top: 0.5rem;
+// }
+
+// /* Media query per mobile piccolo */
+// @media (max-width: 480px) {
+//   ion-row {
+//     flex-direction: column;
+//   }
+
+//   ion-col {
+//     width: 100%;
+//     margin-bottom: 0.5rem;
+//   }
+
+//   ion-button {
+//     width: 100%;
+//   }
+// }
+
+// /* Data picker compatto */
+// ion-datetime {
+//   --min-width: 120px;
+// }
+
+// /* Dropdown ora compatto */
+// ion-select {
+//   --min-width: 100px;
+// }
+
+// /* Highlight per debug / log visivi (opzionale) */
+// .debug-box {
+//   border: 1px dashed #888;
+//   padding: 0.2rem;
+//   margin: 0.2rem 0;
+//   font-size: 0.8rem;
+//   color: #555;
+// }

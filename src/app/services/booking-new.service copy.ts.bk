@@ -1,0 +1,45 @@
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+
+export interface BookingPippo {
+  id: number;
+  customer_name: string;
+  customer_email: string;
+  customer_phone: string;
+  date: string;
+  time: string;
+  people: number;
+  table_name?: string;
+}
+
+
+export interface Booking {
+  table_id?: number | null;
+  customer_name: string;
+  customer_email: string;
+  customer_phone: number | string;
+  date: string;  // YYYY-MM-DD
+  time: string;  // HH:mm:ss
+  people: number;
+}
+
+@Injectable({
+  providedIn: 'root'
+})
+export class BookingNewService {
+  private apiUrl = 'http://localhost:3000/bookings'; // cambia con il tuo endpoint
+
+  constructor(private http: HttpClient) {}
+
+  // GET prenotazioni
+  getBookings(): Observable<Booking[]> {
+    return this.http.get<Booking[]>(this.apiUrl);
+  }
+
+  // POST nuova prenotazione
+  createBooking(booking: Booking): Observable<any> {
+    console.log('🆕 [BookingService] Creazione prenotazione:', booking);
+    return this.http.post(this.apiUrl, booking);
+  }
+}
